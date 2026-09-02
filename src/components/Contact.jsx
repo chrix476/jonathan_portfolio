@@ -39,7 +39,7 @@ function Contact() {
         {
           label: 'WhatsApp',
           value: 'Chat with me on WhatsApp',
-          href: 'https://wa.me/TON_NUMERO',
+          href: 'https://wa.me/+22872157549',
           icon: 'WA',
         },
       ],
