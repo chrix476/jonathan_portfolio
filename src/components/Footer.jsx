@@ -14,6 +14,7 @@ function Footer() {
 
       navigation: {
         about: 'About',
+        focus: 'Cybersecurity',
         skills: 'Skills',
         projects: 'Projects',
         education: 'Education',
@@ -35,6 +36,7 @@ function Footer() {
 
       navigation: {
         about: 'À propos',
+        focus: 'Cybersécurité',
         skills: 'Compétences',
         projects: 'Projets',
         education: 'Formation',
@@ -94,6 +96,13 @@ function Footer() {
               className="text-sm text-gray-500 transition hover:text-cyan-400"
             >
               {t.navigation.about}
+            </a>
+
+            <a
+              href="#focus"
+              className="text-sm text-gray-500 transition hover:text-cyan-400"
+            >
+              {t.navigation.focus}
             </a>
 
             <a
@@ -157,7 +166,9 @@ function Footer() {
             </a>
 
             <a
-              href="#contact"
+              href="https://wa.me/22872157549"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-lg border border-white/10 bg-[#0B0F14] px-4 py-2 font-mono text-xs text-gray-400 transition hover:border-cyan-400/30 hover:text-cyan-400"
             >
               WhatsApp

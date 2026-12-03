@@ -6,11 +6,13 @@ function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [scrollProgress, setScrollProgress] = useState(0)
 
   const content = {
     en: {
       nav: [
         { label: 'About', id: 'about' },
+        { label: 'Cybersecurity', id: 'focus' },
         { label: 'Skills', id: 'skills' },
         { label: 'Projects', id: 'projects' },
         { label: 'Education', id: 'education' },
@@ -23,6 +25,7 @@ function Navbar() {
     fr: {
       nav: [
         { label: 'À propos', id: 'about' },
+        { label: 'Cybersécurité', id: 'focus' },
         { label: 'Compétences', id: 'skills' },
         { label: 'Projets', id: 'projects' },
         { label: 'Formation', id: 'education' },
@@ -64,8 +67,29 @@ function Navbar() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
+      setScrollProgress(Math.min(100, Math.max(0, progress)))
+    }
+
+    updateProgress()
+    window.addEventListener('scroll', updateProgress, { passive: true })
+    return () => window.removeEventListener('scroll', updateProgress)
+  }, [])
+
   return (
     <nav className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#05070A]/80 backdrop-blur-xl">
+
+      {/* Scroll progress bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 h-[2px] bg-gradient-to-r from-cyan-400 via-cyan-300 to-purple-400 transition-[width] duration-75"
+        style={{ width: `${scrollProgress}%` }}
+      />
 
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
 
@@ -150,11 +174,46 @@ function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="text-gray-300 transition hover:text-cyan-400 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-gray-300 transition hover:border-cyan-400/30 hover:text-cyan-400 md:hidden"
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
           >
-            {menuOpen ? '✕' : '☰'}
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <line
+                x1="4"
+                y1={menuOpen ? '12' : '7'}
+                x2="20"
+                y2={menuOpen ? '12' : '7'}
+                className={`origin-center transition-all duration-300 ${
+                  menuOpen ? 'rotate-45' : ''
+                }`}
+              />
+              <line
+                x1="4"
+                y1="12"
+                x2="20"
+                y2="12"
+                className={`transition-opacity duration-200 ${
+                  menuOpen ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+              <line
+                x1="4"
+                y1={menuOpen ? '12' : '17'}
+                x2="20"
+                y2={menuOpen ? '12' : '17'}
+                className={`origin-center transition-all duration-300 ${
+                  menuOpen ? '-rotate-45' : ''
+                }`}
+              />
+            </svg>
           </button>
 
         </div>

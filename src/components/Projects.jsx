@@ -1,4 +1,5 @@
 import ScrollReveal from './ScrollReveal'
+import SpotlightCard from './SpotlightCard'
 import { useLanguage } from '../LanguageContext.jsx'
 
 function Projects() {
@@ -29,8 +30,10 @@ function Projects() {
 
       securityChallenges: 'Security Challenges',
       ctfExperience: 'CTF Experience',
-      challenges: '03 challenges',
-      ctfType: 'Capture The Flag',
+      challenges: '05 challenges',
+      teamLabel: 'Team',
+      soloLabel: 'Solo',
+      rankLabel: 'Rank:',
     },
 
     fr: {
@@ -57,8 +60,10 @@ function Projects() {
 
       securityChallenges: 'Challenges de sécurité',
       ctfExperience: 'Expérience CTF',
-      challenges: '03 challenges',
-      ctfType: 'Capture The Flag',
+      challenges: '05 challenges',
+      teamLabel: 'Équipe',
+      soloLabel: 'Solo',
+      rankLabel: 'Rang :',
     },
   }
 
@@ -74,16 +79,44 @@ function Projects() {
 
   const ctfs = [
     {
-      name: 'ECOWAS CTF',
-      type: t.ctfType,
+      name: '404CTF',
+      year: null,
+      mode: 'solo',
+      handle: '0bl1v10',
+      rank: language === 'fr' ? '3e' : '3rd',
+      highlight: true,
     },
     {
-      name: '404CTF',
-      type: t.ctfType,
+      name: 'EsigCTF',
+      year: '2026',
+      mode: 'team',
+      handle: 'Akatsuk1',
+      rank: language === 'fr' ? '10e' : '10th',
+      highlight: true,
     },
     {
       name: 'Pioneers25CTF',
-      type: t.ctfType,
+      year: '2025',
+      mode: 'solo',
+      handle: 'Obl1v10',
+      rank: language === 'fr' ? '11e' : '11th',
+      highlight: false,
+    },
+    {
+      name: 'NCTF',
+      year: '2026',
+      mode: 'team',
+      handle: 'VOIDSH3LL',
+      rank: language === 'fr' ? '23e' : '23rd',
+      highlight: false,
+    },
+    {
+      name: 'ECOWAS CTF',
+      year: '2026',
+      mode: 'team',
+      handle: 'Dark_Hnters',
+      rank: language === 'fr' ? '26e' : '26th',
+      highlight: false,
     },
   ]
 
@@ -217,11 +250,11 @@ function Projects() {
 
             </div>
 
-            {/* Visual */}
-            <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden border-t border-white/10 bg-[#05070A] lg:border-l lg:border-t-0">
+            {/* Visual — Backend Architecture */}
+            <div className="relative flex min-h-[320px] flex-col justify-between overflow-hidden border-t border-white/10 bg-[#05070A] p-7 lg:border-l lg:border-t-0">
 
               {/* Grid */}
-              <div className="absolute inset-0 opacity-20">
+              <div className="pointer-events-none absolute inset-0 opacity-20">
                 <div
                   className="absolute inset-0"
                   style={{
@@ -229,27 +262,44 @@ function Projects() {
                       linear-gradient(rgba(0, 212, 255, 0.12) 1px, transparent 1px),
                       linear-gradient(90deg, rgba(0, 212, 255, 0.12) 1px, transparent 1px)
                     `,
-                    backgroundSize: '40px 40px',
+                    backgroundSize: '36px 36px',
                   }}
                 />
               </div>
 
               {/* Glow */}
-              <div className="absolute h-48 w-48 rounded-full bg-cyan-400/5 blur-3xl transition duration-500 group-hover:bg-cyan-400/10" />
+              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl transition duration-500 group-hover:bg-cyan-400/15" />
 
-              {/* Project mark */}
-              <div className="relative text-center">
-
-                <div className="font-mono text-7xl font-bold tracking-tighter text-cyan-400/80 transition duration-500 group-hover:text-cyan-400">
-                  K
-                </div>
-
-                <div className="mx-auto mt-4 h-px w-12 bg-cyan-400/30" />
-
-                <p className="mt-4 font-mono text-[10px] tracking-[0.3em] text-gray-600 uppercase">
+              {/* Architecture header */}
+              <div className="relative flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-[0.25em] text-cyan-400 uppercase">
                   {t.backend}
-                </p>
+                </span>
+                <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(0,212,255,0.8)]" />
+              </div>
 
+              {/* Pipeline diagram */}
+              <div className="relative my-6 space-y-2.5 font-mono text-xs">
+                <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B0F14]/90 px-3.5 py-2.5 text-gray-300">
+                  <span>Client / Mobile</span>
+                  <span className="text-[10px] text-gray-500">HTTPS</span>
+                </div>
+                <div className="pl-4 text-[10px] text-cyan-400/70">↓ REST API</div>
+                <div className="flex items-center justify-between rounded-lg border border-cyan-400/30 bg-cyan-400/[0.06] px-3.5 py-2.5 text-cyan-300">
+                  <span>NestJS Core</span>
+                  <span className="text-[10px] text-cyan-400/80">Auth · Routes</span>
+                </div>
+                <div className="pl-4 text-[10px] text-cyan-400/70">↓ Prisma ORM</div>
+                <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B0F14]/90 px-3.5 py-2.5 text-gray-300">
+                  <span>PostgreSQL + PostGIS</span>
+                  <span className="text-[10px] text-purple-400">Geo</span>
+                </div>
+              </div>
+
+              {/* Mini payload snippet */}
+              <div className="relative rounded-lg border border-white/5 bg-[#0B0F14]/80 px-3.5 py-2.5 font-mono text-[11px] text-gray-500">
+                <span className="text-cyan-400">POST</span> /zones/collect{' '}
+                <span className="text-emerald-400">200 OK</span>
               </div>
 
             </div>
@@ -286,40 +336,61 @@ function Projects() {
           </div>
 
           {/* CTF cards */}
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
             {ctfs.map((ctf, index) => (
-              <div
+              <SpotlightCard
                 key={ctf.name}
-                className="group relative overflow-hidden rounded-xl border border-white/10 bg-[#0B0F14] p-6 transition duration-300 hover:-translate-y-1 hover:border-purple-400/30"
+                glowColor="rgba(168, 85, 247, 0.12)"
+                className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#0B0F14] p-6 transition duration-300 hover:-translate-y-1 hover:border-purple-400/30"
               >
 
-                {/* Number */}
-                <div className="flex items-center justify-between">
+                <div>
+                  {/* Top row */}
+                  <div className="relative flex items-center justify-between gap-2">
 
-                  <span className="font-mono text-xs text-purple-400">
-                    0{index + 1}
-                  </span>
+                    <span className="font-mono text-xs text-purple-400">
+                      0{index + 1}
+                    </span>
 
-                  <span className="text-gray-600 transition duration-300 group-hover:translate-x-1 group-hover:text-purple-400">
-                    ↗
-                  </span>
+                    <div className="flex items-center gap-2">
+                      {ctf.year && (
+                        <span className="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-gray-400">
+                          {ctf.year}
+                        </span>
+                      )}
 
+                      <span
+                        className={`rounded border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                          ctf.highlight
+                            ? 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300'
+                            : 'border-purple-400/25 bg-purple-400/10 text-purple-300'
+                        }`}
+                      >
+                        {t.rankLabel} {ctf.rank}
+                      </span>
+                    </div>
+
+                  </div>
+
+                  {/* Name */}
+                  <h4 className="relative mt-6 text-xl font-semibold text-white transition group-hover:text-purple-50">
+                    {ctf.name}
+                  </h4>
+
+                  {/* Team / Solo */}
+                  <p className="relative mt-2 font-mono text-xs text-gray-400">
+                    <span className="text-gray-600">
+                      {ctf.mode === 'solo' ? t.soloLabel : t.teamLabel} ·{' '}
+                    </span>
+                    <span className="text-gray-200">{ctf.handle}</span>
+                  </p>
                 </div>
 
-                {/* Name */}
-                <h4 className="mt-7 text-xl font-semibold text-white transition group-hover:text-purple-50">
-                  {ctf.name}
-                </h4>
-
-                <p className="mt-2 text-sm text-gray-500">
-                  {ctf.type}
-                </p>
-
                 {/* Bottom line */}
-                <div className="mt-6 h-px w-8 bg-white/10 transition-all duration-300 group-hover:w-16 group-hover:bg-purple-400/40" />
+                <div className="relative mt-6 h-px w-8 bg-white/10 transition-all duration-300 group-hover:w-16 group-hover:bg-purple-400/40" />
 
-              </div>
+              </SpotlightCard>
             ))}
 
           </div>

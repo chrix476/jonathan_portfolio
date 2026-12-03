@@ -1,4 +1,5 @@
 import ScrollReveal from './ScrollReveal'
+import SpotlightCard from './SpotlightCard'
 import { useLanguage } from '../LanguageContext.jsx'
 
 function CybersecurityFocus() {
@@ -146,9 +147,10 @@ function CybersecurityFocus() {
         <div className="grid gap-5 md:grid-cols-2">
 
           {t.areas.map((area) => (
-            <article
+            <SpotlightCard
+              as="article"
               key={area.number}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F14] p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_0_45px_rgba(0,212,255,0.07)]"
+              className="group rounded-2xl border border-white/10 bg-[#0B0F14] p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_0_45px_rgba(0,212,255,0.07)]"
             >
 
               {/* Hover glow */}
@@ -218,7 +220,7 @@ function CybersecurityFocus() {
                 </div>
 
               </div>
-            </article>
+            </SpotlightCard>
           ))}
 
         </div>
